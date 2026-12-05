@@ -42,7 +42,7 @@ services:
       - magicport
 
   composer:
-    image: ${COMPOSER_IMAGE:-composer:2.8}
+    image: ${COMPOSER_IMAGE:-composer:2.11}
     container_name: ${COMPOSER_CONTAINER_NAME:-composer}
     volumes:
       - ./src/be:/var/www/html/be

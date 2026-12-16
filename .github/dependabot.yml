@@ -2,6 +2,7 @@ version: 2
 updates:
   - package-ecosystem: "composer"
     directory: "/src/be"
+    cooldown: { default-days: 7 }
     schedule:
       interval: "weekly"
       day: "monday"
@@ -16,6 +17,7 @@ updates:
 
   - package-ecosystem: "npm"
     directory: "/src/be"
+    cooldown: { default-days: 7 }
     schedule:
       interval: "weekly"
       day: "monday"
@@ -30,6 +32,7 @@ updates:
 
   - package-ecosystem: "docker"
     directory: "/"
+    cooldown: { default-days: 7 }
     schedule:
       interval: "weekly"
       day: "monday"
@@ -43,6 +46,7 @@ updates:
 
   - package-ecosystem: "github-actions"
     directory: "/"
+    cooldown: { default-days: 7 }
     schedule:
       interval: "weekly"
       day: "monday"

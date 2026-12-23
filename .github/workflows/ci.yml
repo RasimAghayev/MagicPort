@@ -40,6 +40,8 @@ jobs:
         run: vendor/bin/pint --test
         working-directory: src/be
       - name: PHPStan
+        # Run even when Pint fails so both results show; any failure still fails the job.
+        if: ${{ !cancelled() }}
         run: vendor/bin/phpstan analyse --no-progress
         working-directory: src/be
 
@@ -53,7 +55,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Run gitleaks
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   test:
     name: Tests
